@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3042 Champa Street | Comparative Market Analysis | Freedle And Associates</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Raleway:wght@400;500;600&family=Roboto:wght@300;400&display=swap');
+
+  :root{
+    --blue:#5EA1C3;
+    --gold:#FFD372;
+    --darkgray:#575B5C;
+    --tan:#85714D;
+    --navy:#3057A7;
+    --white:#FFFFFF;
+    --offwhite:#FAF9F6;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Roboto', sans-serif;
+    font-weight:300;
+    color:var(--darkgray);
+    background:var(--offwhite);
+    line-height:1.6;
+  }
+  h1,h2,h3{ font-family:'Jost', sans-serif; margin:0; }
+  .wordmark{ font-family:'Jost', sans-serif; font-weight:600; }
+
+  .cover{
+    background: linear-gradient(160deg, var(--navy) 0%, var(--blue) 100%);
+    color:#fff;
+    padding:70px 60px 50px 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute;
+    right:-80px; top:-80px;
+    width:300px; height:300px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,211,114,0.35) 0%, rgba(255,211,114,0) 70%);
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    color:var(--gold);
+    font-weight:500;
+    margin-bottom:14px;
+  }
+  .cover h1{
+    font-size:42px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .cover .sub{
+    font-size:17px;
+    font-weight:300;
+    color:#EAF3F8;
+    margin-bottom:30px;
+  }
+  .cover-stats{
+    display:flex;
+    gap:0;
+    border-top:1px solid rgba(255,255,255,0.25);
+    margin-top:20px;
+    padding-top:24px;
+  }
+  .cover-stat{
+    flex:1;
+    padding-right:20px;
+  }
+  .cover-stat .num{
+    font-size:26px;
+    font-weight:600;
+    font-family:'Jost',sans-serif;
+    color:#fff;
+  }
+  .cover-stat .lbl{
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:4px;
+  }
+
+  .section{
+    max-width:960px;
+    margin:0 auto;
+    padding:46px 60px;
+  }
+  .section + .section{
+    border-top:1px solid #E4E1D9;
+  }
+  .section-label{
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--tan);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .section h2{
+    font-size:26px;
+    font-weight:600;
+    color:var(--navy);
+    margin-bottom:18px;
+  }
+  p{ margin:0 0 14px 0; }
+  .lede{
+    font-size:16px;
+  }
+  .callout{
+    background:#fff;
+    border-left:4px solid var(--blue);
+    padding:18px 22px;
+    margin:20px 0;
+    border-radius:0 6px 6px 0;
+  }
+  .callout.gold{ border-left-color:var(--gold); }
+  .callout.warn{ border-left-color:var(--tan); }
+  .callout strong{ color:var(--navy); }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    background:#fff;
+    font-size:13.5px;
+  }
+  th{
+    background:var(--navy);
+    color:#fff;
+    font-family:'Jost',sans-serif;
+    font-weight:500;
+    text-align:left;
+    padding:10px 8px;
+    font-size:11.5px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  td{
+    padding:10px 8px;
+    border-bottom:1px solid #E4E1D9;
+    vertical-align:top;
+  }
+  tr:nth-child(even) td{ background:#F6F4EF; }
+  .subject-row td{
+    background:#FFF3D9 !important;
+    font-weight:500;
+  }
+  a{ color:var(--navy); text-decoration:none; border-bottom:1px solid var(--blue); }
+  a:hover{ color:var(--blue); }
+  .tag{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    padding:2px 8px;
+    border-radius:20px;
+    color:#fff;
+  }
+  .tag.urh{ background:var(--blue); }
+  .tag.gmu{ background:var(--tan); }
+
+  .zoning-grid{
+    display:flex;
+    gap:20px;
+    margin:20px 0;
+  }
+  .zoning-card{
+    flex:1;
+    background:#fff;
+    border-radius:8px;
+    padding:22px;
+    border-top:4px solid var(--blue);
+  }
+  .zoning-card.gmu{ border-top-color:var(--tan); }
+  .zoning-card h3{
+    font-size:18px;
+    color:var(--navy);
+    margin-bottom:10px;
+  }
+  .zoning-card ul{
+    margin:0; padding-left:18px; font-size:14px;
+  }
+  .zoning-card li{ margin-bottom:6px; }
+
+  .rec-box{
+    background:var(--navy);
+    color:#fff;
+    border-radius:10px;
+    padding:30px;
+    margin-top:20px;
+  }
+  .rec-box h3{ color:var(--gold); font-size:16px; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px;}
+  .rec-price{
+    font-size:38px;
+    font-family:'Jost',sans-serif;
+    font-weight:600;
+    color:#fff;
+    margin-bottom:6px;
+  }
+  .rec-price span{ font-size:16px; color:#CFE0EC; font-weight:400; }
+
+  footer{
+    max-width:960px;
+    margin:0 auto;
+    padding:30px 60px 60px 60px;
+    font-size:12px;
+    color:#8b8f8f;
+  }
+  .footer-brand{
+    font-family:'Jost',sans-serif;
+    color:var(--blue);
+    font-weight:600;
+    font-size:16px;
+  }
+  .small-note{ font-size:12.5px; color:#8b8f8f; }
+  ul.plain{ padding-left:20px; }
+  ul.plain li{ margin-bottom:8px; }
+
+  @media (max-width:700px){
+    .cover, .section, footer{ padding-left:24px; padding-right:24px; }
+    .cover-stats, .zoning-grid{ flex-direction:column; }
+    table{ font-size:12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Comparative Market Analysis</div>
+  <h1>3042 Champa Street</h1>
+  <div class="sub">Denver, CO 80205 &nbsp;&middot;&nbsp; Curtis Park &nbsp;&middot;&nbsp; Prepared for Andrew &amp; Viktoriya Artz</div>
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <div class="num">4,700 SF</div>
+      <div class="lbl">Lot Size (0.11 Acres)</div>
+    </div>
+    <div class="cover-stat">
+      <div class="num">U-RH-2.5</div>
+      <div class="lbl">Zoning</div>
+    </div>
+    <div class="cover-stat">
+      <div class="num">$376,000</div>
+      <div class="lbl">2020 Purchase Price</div>
+    </div>
+    <div class="cover-stat">
+      <div class="num">$400,000</div>
+      <div class="lbl">Recommended List Price</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Market Overview</div>
+  <h2>Land Values Have Held. Builder Appetite Has Not.</h2>
+  <p class="lede">Curtis Park home values have stayed largely stable over the last few years, but the market for raw, buildable land has softened for a different reason than demand for the neighborhood itself. Since you purchased this lot in 2020, the cost of building has moved against builders on two fronts at once: money is materially more expensive to borrow for construction, and materials costs are up substantially from where they sat five years ago. That combination has cooled builder and investor sentiment even in a neighborhood as desirable as this one, and it shows up in land pricing more than it shows up in finished-home pricing.</p>
+  <p>What this means practically: buyers for a vacant lot today are underwriting a construction budget with a higher cost of capital and higher hard costs than they were in 2020, so they are pricing the land itself more conservatively to make the total project pencil. This is not a reflection of Curtis Park losing appeal, it's a reflection of the economics of building on top of the land.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Zoning</div>
+  <h2>Why U-RH-2.5 vs. G-MU-3 Matters to Your Price</h2>
+  <p>Zoning is one of the biggest value drivers in a land sale, because it defines what a buyer is legally allowed to build, and that in turn defines who is bidding on the lot. Your parcel and most of the comparable lots pulled for this analysis are zoned <strong>U-RH-2.5</strong>. Two of the comps, the Lawrence Street assemblage, are zoned <strong>G-MU-3</strong>, which is a meaningfully different product and shouldn't be read as a direct price comparison to your lot.</p>
+  <div class="zoning-grid">
+    <div class="zoning-card">
+      <h3><span class="tag urh">U-RH-2.5</span> Your Zoning</h3>
+      <ul>
+        <li>Row house, duplex, and urban house structures</li>
+        <li>2.5 story height limit</li>
+        <li>Residential-only buyer pool: owner-builders, small custom builders, house-hackers</li>
+        <li>Smaller, more predictable construction scope and financing</li>
+      </ul>
+    </div>
+    <div class="zoning-card gmu">
+      <h3><span class="tag gmu">G-MU-3</span> Lawrence St. Comps Only</h3>
+      <ul>
+        <li>Mixed residential and commercial use, 3 story limit</li>
+        <li>Approved concept for 16&ndash;20 dwelling units on an assembled 12,500 SF site</li>
+        <li>Buyer pool: multifamily developers, larger capital stacks</li>
+        <li>Priced on a per-unit development basis, not a per-lot comparison</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Bottom line:</strong> the Lawrence Street listings at $785,000 each reflect a mixed-use assemblage play with density well beyond what your zoning allows, so their price per square foot isn't a fair yardstick for 3042 Champa. Your true comparables are the other U-RH-2.5 lots below, all of which are priced well under $130 per square foot of land.
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Comparable Land Sales &amp; Active Listings</div>
+  <h2>Curtis Park &amp; Five Points Land Comps</h2>
+  <table>
+    <colgroup>
+      <col style="width:22%">
+      <col style="width:11%">
+      <col style="width:10%">
+      <col style="width:11%">
+      <col style="width:10%">
+      <col style="width:10%">
+      <col style="width:12%">
+      <col style="width:14%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Zoning</th>
+        <th>Price</th>
+        <th>Lot SF</th>
+        <th>$/SF</th>
+        <th>Days on Market</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="subject-row">
+        <td>3042 Champa St <em>(Subject)</em></td>
+        <td>&mdash;</td>
+        <td><span class="tag urh">U-RH-2.5</span></td>
+        <td>&mdash;</td>
+        <td>4,700</td>
+        <td>&mdash;</td>
+        <td>&mdash;</td>
+        <td>0.11 acres, across from Curtis Park, purchased $376,000 in 2020</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/homes/3032-Champa-St-Denver-CO-80205_rb/" target="_blank">3032 Champa St</a></td>
+        <td>Active</td>
+        <td><span class="tag urh">U-RH-2.5</span></td>
+        <td>$325,000</td>
+        <td>3,130</td>
+        <td>$103.83</td>
+        <td>8</td>
+        <td>Immediate next-door lot, listed with free architect concept design</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/homes/3032-Champa-St-Denver-CO-80205_rb/" target="_blank">3032 Champa St</a></td>
+        <td>Closed 1/8/26</td>
+        <td><span class="tag urh">U-RH-2.5</span></td>
+        <td>$289,000</td>
+        <td>3,130</td>
+        <td>$92.33</td>
+        <td>21</td>
+        <td>Same parcel as above &mdash; sold with Landmark-approved plans, now relisted at a markup</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/homes/2742-Arapahoe-St-Denver-CO-80205_rb/" target="_blank">2742 Arapahoe St</a></td>
+        <td>Active</td>
+        <td><span class="tag urh">U-RH-2.5</span></td>
+        <td>$399,000</td>
+        <td>3,130</td>
+        <td>$127.48</td>
+        <td>146</td>
+        <td>146 days on market and still unsold, evidence of a slower absorption rate</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/homes/2590-Stout-St-Denver-CO-80205_rb/" target="_blank">2590 Stout St</a></td>
+        <td>Closed 5/15/26</td>
+        <td><span class="tag urh">U-RH-2.5</span></td>
+        <td>$299,000</td>
+        <td>3,001</td>
+        <td>$99.63</td>
+        <td>4</td>
+        <td>Corner lot, Curtis Park Landmark District, sold at full list</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/homes/2837-Lawrence-St-Denver-CO-80205_rb/" target="_blank">2837 Lawrence St</a></td>
+        <td>Active</td>
+        <td><span class="tag gmu">G-MU-3</span></td>
+        <td>$785,000</td>
+        <td>6,250</td>
+        <td>$125.60</td>
+        <td>170</td>
+        <td>Assemblage w/ 2831 Lawrence, entitled for 16&ndash;20 units, not a direct comp</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.zillow.com/homes/2831-Lawrence-St-Denver-CO-80205_rb/" target="_blank">2831 Lawrence St</a></td>
+        <td>Active</td>
+        <td><span class="tag gmu">G-MU-3</span></td>
+        <td>$785,000</td>
+        <td>6,250</td>
+        <td>$125.60</td>
+        <td>170</td>
+        <td>Assemblage w/ 2837 Lawrence, entitled for 16&ndash;20 units, not a direct comp</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small-note">Zillow links open a general property search for each address; where a lot has no dedicated listing page, Zillow will surface the closest match.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Important Detail</div>
+  <h2>The $325K and $289K Sales Are the Same Lot</h2>
+  <p>Before we go further, one important clarification: 3032 Champa Street, the $325,000 active listing next door to you, and the $289,000 closed sale from January 2026 are not two different transactions two lots apart. They're the <strong>same parcel</strong> (Parcel #2276-03-013), same 3,130 SF, same zoning. It sold for $289,000 in just 21 days back in January, and the buyer has since relisted it at $325,000, presumably hoping the Landmark-approved architectural plans included in that sale add enough value to justify the markup.</p>
+  <div class="callout warn">
+    <strong>Why this matters for your pricing:</strong> a buyer shopping your lot at 3042 Champa is going to cross-reference it against 3032 Champa's <em>actual, closed</em> $289,000 sale price, not the aspirational $325,000 relist. That closed number, achieved in just 21 days, is the stronger anchor a buyer's agent will point to when negotiating against you, even though your lot is meaningfully larger.
+  </div>
+  <p>It's also worth noting what the current owner of 3032 Champa is actually doing: they bought the bare lot for $289,000, added Landmark-approved architectural plans, and are now asking $325,000, roughly a $36,000 premium for those improvements. They've only been on the market for 8 days at that price, so whether the market supports that markup or it gets pulled back is still an open question. It's a data point worth tracking closely, since it will tell us a lot about what buyers are willing to pay for a ready-to-build lot versus a raw one like yours.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Your Lot's Position</div>
+  <h2>Larger Lot, Same Block, Still Competing on Price</h2>
+  <p>At 4,700 square feet (0.11 acres), your lot is noticeably larger than every direct U-RH-2.5 comp on this list, all of which sit around 3,000 to 3,130 square feet. 3032 Champa is literally next door, so location isn't a point of difference between the two lots, both sit directly across the street from Curtis Park itself, within walking distance of at least five coffee shops, a strong lineup of restaurants and bars, and the broader pull of the RiNo district. Where your lot pulls ahead is size, not location.</p>
+  <p>The complication is that land doesn't sell like a home does. A house sale is usually about finding the right buyer relatively quickly; a land sale is more often about waiting for the specific builder or owner-builder whose plans and timeline match your lot, which tends to take longer and gives the market more time to react to shifting conditions. In the meantime, your closest and most comparable competition, 3032 Champa at $325,000, will actively pull buyer attention and set expectations for what "land on this block" costs, regardless of the size advantage your lot has over it.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Recommendation</div>
+  <h2>Pricing Strategy</h2>
+  <p>Your original goal is reasonable: get your money back from the 2020 purchase, and ideally a small profit on top. Given builder sentiment, financing costs, and the material cost environment, I don't think we get there without some patience, but I do think it's worth testing the market at a price that keeps that goal in reach.</p>
+  <div class="rec-box">
+    <h3>Suggested List Price</h3>
+    <div class="rec-price">$400,000</div>
+    <p style="color:#EAF3F8; font-size:14px; margin-bottom:0;">This puts you close to your <span style="color:#fff; font-weight:500;">$376,000 purchase basis</span> while still testing for a small gain. 3032 Champa's $325,000 relist is only 8 days old, so it hasn't proven out yet either way, and we'll be watching it alongside the rest of the market as we go.</p>
+  </div>
+  <p style="margin-top:22px;">The list price is ultimately your call, Andrew. My job is to help you read the market as it responds and recommend adjustments if the price we land on isn't commensurate with what buyers are actually willing to pay. Based on current comps, DOM trends, and builder sentiment, I'd treat something in the neighborhood of <strong>$350,000</strong> as a realistic floor if we end up needing to adjust down.</p>
+  <p><strong>How we'll manage this:</strong></p>
+  <ul class="plain">
+    <li>Watch how 2742 Arapahoe (146 days on market and counting) and the relisted 3032 Champa perform &mdash; if either sits or gets a price cut, that tells us something important about where buyers actually see value.</li>
+    <li>Track absorption on any new U-RH-2.5 land that hits the market in Curtis Park, since each new listing resets buyer expectations for the block.</li>
+    <li>Keep an eye on the broader rate environment and construction cost trends; a meaningful improvement in either could bring more builder buyers back into the market and support holding at $400,000 longer.</li>
+    <li>Revisit pricing at defined checkpoints rather than waiting for a stall, so we're proactive instead of reactive, with $350,000 as the floor we work back toward if the market tells us $400,000 isn't supported.</li>
+  </ul>
+</div>
+
+<footer>
+  <div class="footer-brand">Freedle <span style="color:var(--darkgray); font-weight:400; font-family:'Raleway',sans-serif; font-size:13px;">AND ASSOCIATES</span></div>
+  <p style="margin-top:6px;">Helping You Find Your Place.</p>
+  <p>Jacob Freedle &nbsp;&middot;&nbsp; gofreedle.com &nbsp;&middot;&nbsp; jake@gofreedle.com &nbsp;&middot;&nbsp; 720-934-6583</p>
+  <p class="small-note">Prepared 07/30/2026. Data sourced from REcolorado MLS and CoreLogic public records, deemed reliable but not guaranteed. This analysis is intended to help inform a pricing decision and is not an appraisal.</p>
+</footer>
+
+</body>
+</html>
